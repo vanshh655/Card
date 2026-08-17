@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>My Personal Deck</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:
+ radial-gradient(circle at 20% 0%,#21191d 0,#090a0d 35%,#050608 100%);
+ color:#eee;
+ font-family:Manrope,Arial,sans-serif;
+}
+
+button,input,textarea,select{font:inherit}
+
+button{cursor:pointer}
+
+.top{
+ position:sticky;
+ top:0;
+ z-index:50;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:18px 4%;
+ border-bottom:1px solid #292a2e;
+ background:rgba(8,9,11,.92);
+ backdrop-filter:blur(18px);
+}
+
+.logo{
+ font-weight:800;
+ letter-spacing:.12em;
+}
+
+.subtitle{
+ font-size:11px;
+ color:#777;
+ margin-top:4px;
+}
+
+.actions{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+}
+
+button,.fileButton{
+ background:#111318;
+ color:#ddd;
+ border:1px solid #33353b;
+ border-radius:9px;
+ padding:9px 13px;
+}
+
+button:hover,.fileButton:hover{
+ border-color:#9f8656;
+}
+
+.primary{
+ background:linear-gradient(135deg,#d0b070,#896735);
+ color:#090909;
+ border-color:#d7bc83;
+ font-weight:800;
+}
+
+main{
+ width:94%;
+ max-width:1500px;
+ margin:auto;
+ padding:30px 0 80px;
+}
+
+.panel{
+ background:linear-gradient(145deg,#191a1e,#0c0d10);
+ border:1px solid #292b30;
+ border-radius:18px;
+ padding:25px;
+ margin-bottom:20px;
+ box-shadow:0 20px 70px rgba(0,0,0,.22);
+}
+
+.hero{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:30px;
+}
+
+.eyebrow{
+ color:#af925b;
+ font:10px "DM Mono";
+ letter-spacing:.16em;
+}
+
+h1{
+ font-family:"Playfair Display",serif;
+ font-size:clamp(35px,5vw,65px);
+ line-height:1;
+ font-weight:500;
+ margin:10px 0;
+ max-width:800px;
+}
+
+h1 em{
+ color:#d2b477;
+}
+
+.hero p{
+ color:#999;
+ max-width:650px;
+ line-height:1.7;
+}
+
+.progressBox{
+ min-width:280px;
+ background:#0b0c0f;
+ border:1px solid #303137;
+ padding:18px;
+ border-radius:12px;
+}
+
+.progressTop{
+ display:flex;
+ justify-content:space-between;
+ font-size:12px;
+}
+
+.progress{
+ height:7px;
+ background:#27282d;
+ border-radius:20px;
+ overflow:hidden;
+ margin:12px 0;
+}
+
+.progress i{
+ display:block;
+ height:100%;
+ background:#b99860;
+ width:0%;
+}
+
+.stats{
+ display:flex;
+ justify-content:space-between;
+ color:#777;
+ font-size:10px;
+}
+
+.sectionTitle{
+ display:flex;
+ justify-content:space-between;
+ align-items:end;
+ margin-bottom:18px;
+}
+
+h2{
+ font-family:"Playfair Display",serif;
+ font-weight:500;
+ margin:5px 0 0;
+ font-size:29px;
+}
+
+.setupGrid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:14px;
+}
+
+label span{
+ display:block;
+ color:#777;
+ font-size:11px;
+ margin-bottom:7px;
+}
+
+input,select,textarea{
+ width:100%;
+ background:#0b0c0f;
+ border:1px solid #303137;
+ color:#eee;
+ border-radius:9px;
+ padding:11px;
+ outline:none;
+}
+
+textarea{
+ resize:none;
+ height:80px;
+}
+
+.upload{
+ grid-column:span 2;
+ border:1px dashed #67583d;
+ padding:20px;
+ border-radius:12px;
+ color:#c8aa70;
+ display:flex;
+ gap:12px;
+ align-items:center;
+ cursor:pointer;
+}
+
+.upload small{
+ display:block;
+ color:#777;
+ margin-top:4px;
+}
+
+.setupButtons{
+ grid-column:span 2;
+ display:flex;
+ gap:8px;
+}
+
+.quotes{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:12px;
+}
+
+.quoteBox{
+ padding:15px;
+ background:#0b0c0f;
+ border:1px solid #303137;
+ border-radius:12px;
+}
+
+.quoteHead{
+ display:flex;
+ align-items:center;
+ gap:8px;
+ margin-bottom:9px;
+}
+
+.quoteHead b{
+ font-size:12px;
+}
+
+.quoteSymbol{
+ font-size:22px;
+}
+
+.suit-hearts{color:#dc6c78}
+.suit-diamonds{color:#e58b96}
+.suit-clubs{color:#75b491}
+.suit-spades{color:#a7b9d4}
+
+.deck{
+ display:grid;
+ gap:30px;
+}
+
+.suitRow{
+ display:grid;
+ grid-template-columns:150px 1fr;
+ gap:18px;
+ align-items:center;
+}
+
+.suitTitle{
+ display:flex;
+ gap:10px;
+ align-items:center;
+}
+
+.suitTitle .bigSymbol{
+ font-size:30px;
+}
+
+.suitTitle strong{
+ display:block;
+}
+
+.suitTitle small{
+ display:block;
+ color:#666;
+ font-size:9px;
+ margin-top:4px;
+}
+
+.cards{
+ display:grid;
+ grid-template-columns:repeat(13,1fr);
+ gap:7px;
+}
+
+.cardButton{
+ background:#101115;
+ padding:6px;
+ border:1px solid #292b30;
+ border-radius:9px;
+ transition:.2s;
+}
+
+.cardButton:hover{
+ transform:translateY(-3px);
+ border-color:#9b7c48;
+}
+
+.cardMini{
+ position:relative;
+ aspect-ratio:.707/1;
+ overflow:hidden;
+ border-radius:5px;
+ background:#16181c;
+ box-shadow:0 10px 20px rgba(0,0,0,.4);
+}
+
+.cardMini:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ background-image:var(--photo);
+ background-position:center;
+ background-size:cover;
+ filter:saturate(.75) contrast(1.05);
+}
+
+.cardMini:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(
+  180deg,
+  rgba(0,0,0,.7),
+  transparent 30%,
+  transparent 65%,
+  rgba(0,0,0,.85)
+ );
+}
+
+.cardRank{
+ position:absolute;
+ z-index:3;
+ left:7%;
+ top:5%;
+ font-family:"Playfair Display";
+ font-weight:600;
+ font-size:clamp(11px,1.4vw,19px);
+ text-shadow:0 2px 5px #000;
+}
+
+.cardSuit{
+ position:absolute;
+ z-index:3;
+ left:50%;
+ top:50%;
+ transform:translate(-50%,-50%);
+ font-size:clamp(30px,4vw,60px);
+ text-shadow:0 5px 15px #000;
+}
+
+.cardQuote{
+ position:absolute;
+ z-index:4;
+ left:12%;
+ right:12%;
+ bottom:11%;
+ text-align:center;
+ font-family:"Playfair Display";
+ font-style:italic;
+ font-size:clamp(5px,0.7vw,9px);
+ line-height:1.2;
+ color:#eadfc7;
+ text-shadow:0 2px 5px #000;
+}
+
+.status{
+ margin-top:4px;
+ display:flex;
+ justify-content:space-between;
+ font-size:9px;
+ color:#777;
+}
+
+.statusDot{
+ width:12px;
+ height:12px;
+ border-radius:50%;
+ background:#292b30;
+}
+
+.statusDot.ready{
+ background:#8c6b35;
+}
+
+.statusDot.done{
+ background:#527551;
+}
+
+.workflow{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:20px;
+ text-align:center;
+}
+
+.workflow span{
+ color:#b29560;
+ font:10px "DM Mono";
+}
+
+.workflow b{
+ display:block;
+ font-size:11px;
+ margin-top:3px;
+}
+
+.workflow small{
+ color:#666;
+ font-size:9px;
+}
+
+.line{
+ width:70px;
+ height:1px;
+ background:#333;
+}
+
+/* FULL CARD */
+
+.fullCard{
+ position:relative;
+ width:min(430px,70vw);
+ aspect-ratio:.707/1;
+ border-radius:6%;
+ overflow:hidden;
+ background:#181a20;
+ box-shadow:0 25px 70px rgba(0,0,0,.7);
+}
+
+.fullCard:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ background-image:var(--photo);
+ background-size:cover;
+ background-position:center;
+ transform:scale(var(--zoom,1)) rotate(var(--rotation,0deg));
+ filter:saturate(.75) contrast(1.08);
+}
+
+.fullCard:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:
+ radial-gradient(circle at 50% 40%,transparent 15%,rgba(0,0,0,.3) 75%),
+ linear-gradient(180deg,rgba(0,0,0,.72),transparent 25%,transparent 58%,rgba(0,0,0,.9));
+}
+
+.cardBorder{
+ position:absolute;
+ inset:11px;
+ z-index:10;
+ border:1px solid rgba(225,196,133,.65);
+ border-radius:5%;
+ box-shadow:inset 0 0 0 1px rgba(0,0,0,.7);
+}
+
+.rankFull{
+ position:absolute;
+ z-index:12;
+ top:6%;
+ left:7%;
+ font-family:"Playfair Display";
+ font-size:28px;
+ line-height:.8;
+ text-shadow:0 3px 10px #000;
+}
+
+.rankFull small{
+ display:block;
+ font-family:Manrope;
+ font-size:20px;
+ margin-top:4px;
+}
+
+.centerFull{
+ position:absolute;
+ z-index:11;
+ left:50%;
+ top:48%;
+ transform:translate(-50%,-50%);
+ font-size:90px;
+ opacity:.75;
+ text-shadow:0 8px 25px #000;
+}
+
+.quoteFull{
+ position:absolute;
+ z-index:13;
+ left:13%;
+ right:13%;
+ bottom:15%;
+ text-align:center;
+ font-family:"Playfair Display";
+ font-style:italic;
+ color:#eee0c2;
+ text-shadow:0 2px 8px #000;
+}
+
+.decor{
+ position:absolute;
+ z-index:5;
+ width:60%;
+ height:30%;
+ border:1px solid rgba(225,196,133,.22);
+ border-radius:50%;
+ transform:rotate(25deg);
+ left:-25%;
+ top:35%;
+}
+
+.decor2{
+ left:auto;
+ right:-25%;
+ top:auto;
+ bottom:35%;
+ transform:rotate(205deg);
+}
+
+.modal{
+ position:fixed;
+ inset:0;
+ z-index:100;
+ background:rgba(0,0,0,.82);
+ backdrop-filter:blur(12px);
+ display:none;
+ place-items:center;
+ padding:25px;
+}
+
+.modal.show{
+ display:grid;
+}
+
+.editor{
+ width:min(1100px,95vw);
+ max-height:94vh;
+ overflow:auto;
+ background:#101115;
+ border:1px solid #393b42;
+ border-radius:18px;
+}
+
+.editorHead{
+ display:flex;
+ justify-content:space-between;
+ padding:20px 24px;
+ border-bottom:1px solid #292b30;
+}
+
+.close{
+ background:none;
+ border:0;
+ font-size:25px;
+}
+
+.editorBody{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:25px;
+ padding:25px;
+}
+
+.preview{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ flex-direction:column;
+ padding:25px;
+ background:#090a0d;
+ border:1px solid #25272c;
+ border-radius:13px;
+}
+
+.controls{
+ display:grid;
+ gap:10px;
+}
+
+.control{
+ background:#0b0c0f;
+ border:1px solid #292b30;
+ border-radius:11px;
+ padding:13px;
+}
+
+.controlTitle{
+ font-size:11px;
+ font-weight:700;
+ margin-bottom:10px;
+}
+
+.range{
+ width:100%;
+ accent-color:#b3945c;
+}
+
+.controlButtons{
+ display:flex;
+ gap:7px;
+}
+
+.editorFooter{
+ display:flex;
+ justify-content:space-between;
+ gap:8px;
+}
+
+@media(max-width:1100px){
+ .cards{grid-template-columns:repeat(7,1fr)}
+ .suitRow{grid-template-columns:1fr}
+ .quotes{grid-template-columns:repeat(2,1fr)}
+ .hero{flex-direction:column;align-items:flex-start}
+ .progressBox{width:100%}
+}
+
+@media(max-width:700px){
+ .top{flex-direction:column;align-items:flex-start}
+ .setupGrid{grid-template-columns:1fr}
+ .upload,.setupButtons{grid-column:auto}
+ .quotes{grid-template-columns:1fr}
+ .cards{grid-template-columns:repeat(4,1fr)}
+ .editorBody{grid-template-columns:1fr}
+ .workflow{gap:8px}
+ .line{width:15px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="top">
+
+<div>
+<div class="logo">♠ MY PERSONAL DECK</div>
+<div class="subtitle">Create a 52-card deck made from your memories.</div>
+</div>
+
+<div class="actions">
+<button onclick="newDeck()">New Deck</button>
+<button onclick="saveProject()">Save Project</button>
+
+<label class="fileButton">
+Load Project
+<input type="file" accept=".json" hidden onchange="loadProject(event)">
+</label>
+
+<button class="primary" onclick="exportPDF()">Export PDF</button>
+</div>
+
+</header>
+
+
+<main>
+
+<section class="panel hero">
+
+<div>
+
+<div class="eyebrow">LUXURY DECK STUDIO</div>
+
+<h1>
+Turn 52 portraits into <em>one</em> bespoke deck.
+</h1>
+
+<p>
+Upload your photographs, give each suit its own quote and let the
+dashboard build a consistent luxury playing-card system around them.
+</p>
+
+</div>
+
+<div class="progressBox">
+
+<div class="progressTop">
+<span id="photoCount">0 / 52 photos</span>
+<strong id="percent">0%</strong>
+</div>
+
+<div class="progress">
+<i id="progressBar"></i>
+</div>
+
+<div class="stats">
+<span id="approvedCount">0 approved</span>
+<span>4 suit identities</span>
+<span>Local save</span>
+</div>
+
+</div>
+
+</section>
+
+
+<section class="panel">
+
+<div class="sectionTitle">
+<div>
+<div class="eyebrow">01 · DECK SETUP</div>
+<h2>Define your deck</h2>
+</div>
+</div>
+
+<div class="setupGrid">
+
+<label>
+<span>Deck name</span>
+<input id="deckName" value="MY PERSONAL DECK">
+</label>
+
+<label>
+<span>Visual theme</span>
+
+<select id="theme">
+<option>Royal Luxury</option>
+<option>Cinematic</option>
+<option>Vintage</option>
+<option>Minimal Luxury</option>
+<option>Dark & Dramatic</option>
+<option>Modern Editorial</option>
+</select>
+
+</label>
+
+
+<label class="upload">
+
+<input id="photoUpload" type="file" accept="image/*" multiple hidden>
+
+<strong>
+Upload up to 52 portraits
+<small>Choose multiple images. They will be assigned automatically.</small>
+</strong>
+
+</label>
+
+
+<div class="setupButtons">
+
+<button class="primary" onclick="generateDeck()">
+✨ Generate Deck
+</button>
+
+<button onclick="exportImages()">
+Download PNGs
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="panel">
+
+<div class="sectionTitle">
+
+<div>
+<div class="eyebrow">02 · SUIT QUOTES</div>
+<h2>Give every suit a voice</h2>
+</div>
+
+</div>
+
+<div class="quotes" id="quotes"></div>
+
+</section>
+
+
+<section class="panel">
+
+<div class="sectionTitle">
+
+<div>
+<div class="eyebrow">03 · 52 CARD GRID</div>
+<h2>Your complete deck</h2>
+</div>
+
+</div>
+
+<div class="deck" id="deck"></div>
+
+</section>
+
+
+<section class="panel workflow">
+
+<div>
+<span>01</span>
+<b>Upload</b>
+<small>52 portraits</small>
+</div>
+
+<div class="line"></div>
+
+<div>
+<span>02</span>
+<b>Generate</b>
+<small>Auto artwork</small>
+</div>
+
+<div class="line"></div>
+
+<div>
+<span>03</span>
+<b>Refine</b>
+<small>Card editor</small>
+</div>
+
+<div class="line"></div>
+
+<div>
+<span>04</span>
+<b>Export</b>
+<small>PNG + PDF</small>
+</div>
+
+</section>
+
+</main>
+
+
+<!-- CARD EDITOR -->
+
+<div class="modal" id="editorModal">
+
+<div class="editor">
+
+<div class="editorHead">
+
+<div>
+<div class="eyebrow">CARD EDITOR</div>
+<h2 id="editorTitle"></h2>
+</div>
+
+<button class="close" onclick="closeEditor()">×</button>
+
+</div>
+
+
+<div class="editorBody">
+
+<div class="preview">
+
+<div id="largeCard"></div>
+
+<p style="color:#666;font-size:10px">
+PREMIUM ARTWORK PREVIEW
+</p>
+
+</div>
+
+
+<div class="controls">
+
+<div class="control">
+
+<div class="controlTitle">
+Portrait
+</div>
+
+<div class="controlButtons">
+
+<label class="fileButton">
+Upload / Replace
+<input id="replacePhoto" type="file" accept="image/*" hidden>
+</label>
+
+<button onclick="deletePhoto()">
+Delete
+</button>
+
+</div>
+
+</div>
+
+
+<div class="control">
+
+<div class="controlTitle">
+Photo Zoom
+</div>
+
+<input id="zoom" class="range" type="range" min=".7" max="2.2" step=".05">
+
+</div>
+
+
+<div class="control">
+
+<div class="controlTitle">
+Photo Rotation
+</div>
+
+<input id="rotation" class="range" type="range" min="-12" max="12" step="1">
+
+</div>
+
+
+<div class="control">
+
+<div class="controlTitle">
+Background Blend
+</div>
+
+<input id="blend" class="range" type="range" min="0" max="100">
+
+</div>
+
+
+<div class="control">
+
+<div class="controlTitle">
+Quote Size
+</div>
+
+<input id="quoteSize" class="range" type="range" min="10" max="30">
+
+</div>
+
+
+<div class="control">
+
+<div class="controlTitle">
+Quote Opacity
+</div>
+
+<input id="quoteOpacity" class="range" type="range" min="20" max="100">
+
+</div>
+
+
+<div class="control">
+
+<div class="controlTitle">
+Quote Position
+</div>
+
+<select id="quotePosition">
+<option value="bottom">Bottom</option>
+<option value="top">Top</option>
+</select>
+
+</div>
+
+
+<div class="editorFooter">
+
+<button onclick="resetCard()">
+Reset
+</button>
+
+<button class="primary" onclick="approveCard()">
+✓ Approve Card
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- html-to-image and jsPDF -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+
+
+<script>
+
+const suits=[
+ {
+  id:"hearts",
+  name:"Hearts",
+  symbol:"♥",
+  quote:"Love is the greatest adventure."
+ },
+ {
+  id:"diamonds",
+  name:"Diamonds",
+  symbol:"♦",
+  quote:"Create your own opportunities."
+ },
+ {
+  id:"clubs",
+  name:"Clubs",
+  symbol:"♣",
+  quote:"Strength comes from within."
+ },
+ {
+  id:"spades",
+  name:"Spades",
+  symbol:"♠",
+  quote:"Every challenge creates a stronger version of you."
+ }
+];
+
+const ranks=[
+"A","2","3","4","5","6","7","8","9","10","J","Q","K"
+];
+
+let cards=[];
+let selectedCard=null;
+
+function makeCards(){
+
+ cards=[];
+
+ suits.forEach(suit=>{
+
+  ranks.forEach(rank=>{
+
+   cards.push({
+    id:suit.id+"-"+rank,
+    suit:suit.id,
+    suitName:suit.name,
+    symbol:suit.symbol,
+    rank:rank,
+    photo:null,
+    zoom:1,
+    rotation:0,
+    blend:70,
+    quoteSize:18,
+    quoteOpacity:85,
+    quotePosition:"bottom",
+    approved:false
+   });
+
+  });
+
+ });
+
+}
+
+makeCards();
+
+
+function getQuotes(){
+
+ return JSON.parse(
+  localStorage.getItem("deckQuotes") ||
+  JSON.stringify(
+   Object.fromEntries(
+    suits.map(s=>[s.id,s.quote])
+   )
+  )
+ );
+
+}
+
+
+function saveQuotes(){
+
+ const q={};
+
+ suits.forEach(s=>{
+  const el=document.getElementById("quote-"+s.id);
+  q[s.id]=el.value;
+ });
+
+ localStorage.setItem("deckQuotes",JSON.stringify(q));
+
+}
+
+
+function renderQuotes(){
+
+ const quotes=getQuotes();
+
+ document.getElementById("quotes").innerHTML="";
+
+ suits.forEach(s=>{
+
+  document.getElementById("quotes").innerHTML+=`
+
+  <div class="quoteBox">
+
+   <div class="quoteHead ${"suit-"+s.id}">
+    <span class="quoteSymbol">${s.symbol}</span>
+    <b>${s.name}</b>
+   </div>
+
+   <textarea
+    id="quote-${s.id}"
+    oninput="saveQuotes();renderDeck()"
+   >${quotes[s.id]}</textarea>
+
+  </div>
+
+  `;
+
+ });
+
+}
+
+
+function renderDeck(){
+
+ const deck=document.getElementById("deck");
+
+ deck.innerHTML="";
+
+ suits.forEach(suit=>{
+
+  let row=`
+
+  <div class="suitRow">
+
+   <div class="suitTitle suit-${suit.id}">
+
+    <span class="bigSymbol">${suit.symbol}</span>
+
+    <div>
+     <strong>${suit.name}</strong>
+     <small>${getQuotes()[suit.id]}</small>
+    </div>
+
+   </div>
+
+   <div class="cards">
+  `;
+
+  ranks.forEach(rank=>{
+
+   const card=cards.find(
+    c=>c.suit===suit.id && c.rank===rank
+   );
+
+   row+=`
+
+   <button
+    class="cardButton"
+    onclick="openEditor('${card.id}')"
+   >
+
+    <div
+     class="cardMini"
+     style="--photo:${card.photo?`url('${card.photo}')`:"none"}"
+    >
+
+     <div class="cardRank">
+      ${rank}
+      <small>${suit.symbol}</small>
+     </div>
+
+     <div class="cardSuit">
+      ${suit.symbol}
+     </div>
+
+     <div class="cardQuote">
+      ${getQuotes()[suit.id]}
+     </div>
+
+    </div>
+
+    <div class="status">
+
+     <span>${rank}${suit.symbol}</span>
+
+     <span
+      class="statusDot ${
+       card.approved
+       ?"done"
+       :card.photo
+       ?"ready"
+       :""
+      }"
+     ></span>
+
+    </div>
+
+   </button>
+
+   `;
+
+  });
+
+  row+=`</div></div>`;
+
+  deck.innerHTML+=row;
+
+ });
+
+ updateProgress();
+
+}
+
+
+function updateProgress(){
+
+ const count=cards.filter(c=>c.photo).length;
+
+ const approved=cards.filter(c=>c.approved).length;
+
+ document.getElementById("photoCount").innerText=
+ count+" / 52 photos";
+
+ document.getElementById("approvedCount").innerText=
+ approved+" approved";
+
+ document.getElementById("percent").innerText=
+ Math.round(count/52*100)+"%";
+
+ document.getElementById("progressBar").style.width=
+ (count/52*100)+"%";
+
+}
+
+
+document
+.getElementById("photoUpload")
+.addEventListener("change",async function(e){
+
+ const files=[...e.target.files];
+
+ let index=0;
+
+ for(const card of cards){
+
+  if(index>=files.length)break;
+
+  if(!card.photo){
+
+   card.photo=await fileToDataURL(files[index]);
+
+   index++;
+
+  }
+
+ }
+
+ renderDeck();
+
+ saveState();
+
+});
+
+
+function fileToDataURL(file){
+
+ return new Promise(resolve=>{
+
+  const reader=new FileReader();
+
+  reader.onload=e=>resolve(e.target.result);
+
+  reader.readAsDataURL(file);
+
+ });
+
+}
+
+
+function openEditor(id){
+
+ selectedCard=cards.find(c=>c.id===id);
+
+ if(!selectedCard)return;
+
+ document.getElementById("editorTitle").innerText=
+ selectedCard.rank+" "+selectedCard.symbol+
+ " · "+selectedCard.suitName;
+
+ document.getElementById("zoom").value=selectedCard.zoom;
+
+ document.getElementById("rotation").value=selectedCard.rotation;
+
+ document.getElementById("blend").value=selectedCard.blend;
+
+ document.getElementById("quoteSize").value=
+ selectedCard.quoteSize;
+
+ document.getElementById("quoteOpacity").value=
+ selectedCard.quoteOpacity;
+
+ document.getElementById("quotePosition").value=
+ selectedCard.quotePosition;
+
+ renderLargeCard();
+
+ document.getElementById("editorModal").classList.add("show");
+
+}
+
+
+function renderLargeCard(){
+
+ const c=selectedCard;
+
+ const quote=getQuotes()[c.suit];
+
+ document.getElementById("largeCard").innerHTML=`
+
+ <div
+  class="fullCard"
+  style="
+   --photo:${c.photo?`url('${c.photo}')`:"none"};
+   --zoom:${c.zoom};
+   --rotation:${c.rotation}deg;
+  "
+ >
+
+  <div class="decor"></div>
+  <div class="decor decor2"></div>
+
+  <div class="cardBorder"></div>
+
+  <div class="rankFull">
+   ${c.rank}
+   <small>${c.symbol}</small>
+  </div>
+
+  <div class="centerFull">
+   ${c.symbol}
+  </div>
+
+  <div
+   class="quoteFull"
+   style="
+    font-size:${c.quoteSize}px;
+    opacity:${c.quoteOpacity/100};
+    ${c.quotePosition==="top"
+      ?"top:16%;bottom:auto"
+      :"bottom:15%;top:auto"}
+   "
+  >
+   ${quote}
+  </div>
+
+ </div>
+
+ `;
+
+}
+
+
+["zoom","rotation","blend","quoteSize","quoteOpacity","quotePosition"]
+.forEach(id=>{
+
+ document.getElementById(id)
+ .addEventListener("input",function(){
+
+  if(!selectedCard)return;
+
+  selectedCard[id]=
+   id==="quotePosition"
+   ?this.value
+   :Number(this.value);
+
+  renderLargeCard();
+
+  saveState();
+
+ });
+
+});
+
+
+document
+.getElementById("replacePhoto")
+.addEventListener("change",async function(e){
+
+ const file=e.target.files[0];
+
+ if(!file || !selectedCard)return;
+
+ selectedCard.photo=await fileToDataURL(file);
+
+ selectedCard.approved=false;
+
+ renderLargeCard();
+ renderDeck();
+ saveState();
+
+});
+
+
+function deletePhoto(){
+
+ if(!selectedCard)return;
+
+ selectedCard.photo=null;
+ selectedCard.approved=false;
+
+ renderLargeCard();
+ renderDeck();
+ saveState();
+
+}
+
+
+function resetCard(){
+
+ if(!selectedCard)return;
+
+ selectedCard.zoom=1;
+ selectedCard.rotation=0;
+ selectedCard.blend=70;
+ selectedCard.quoteSize=18;
+ selectedCard.quoteOpacity=85;
+ selectedCard.quotePosition="bottom";
+
+ renderLargeCard();
+ saveState();
+
+}
+
+
+function approveCard(){
+
+ if(!selectedCard)return;
+
+ selectedCard.approved=true;
+
+ renderDeck();
+ saveState();
+
+ closeEditor();
+
+}
+
+
+function closeEditor(){
+
+ document
+ .getElementById("editorModal")
+ .classList.remove("show");
+
+ selectedCard=null;
+
+}
+
+
+function generateDeck(){
+
+ const button=event.target;
+
+ button.innerText="Generating…";
+
+ setTimeout(()=>{
+
+  cards.forEach(c=>{
+
+   if(c.photo)c.approved=true;
+
+  });
+
+  button.innerText="✓ Deck Generated";
+
+  renderDeck();
+  saveState();
+
+  setTimeout(()=>{
+   button.innerText="✨ Generate Deck";
+  },1600);
+
+ },900);
+
+}
+
+
+function saveState(){
+
+ const state={
+  deckName:document.getElementById("deckName").value,
+  theme:document.getElementById("theme").value,
+  cards:cards,
+  quotes:getQuotes()
+ };
+
+ localStorage.setItem(
+  "personalDeckState",
+  JSON.stringify(state)
+ );
+
+}
+
+
+function restoreState(){
+
+ const raw=localStorage.getItem("personalDeckState");
+
+ if(!raw)return;
+
+ try{
+
+  const state=JSON.parse(raw);
+
+  if(state.deckName)
+   document.getElementById("deckName").value=state.deckName;
+
+  if(state.theme)
+   document.getElementById("theme").value=state.theme;
+
+  if(state.cards){
+
+   cards=state.cards;
+
+  }
+
+  if(state.quotes){
+
+   localStorage.setItem(
+    "deckQuotes",
+    JSON.stringify(state.quotes)
+   );
+
+  }
+
+ }catch(e){}
+
+}
+
+
+document
+.getElementById("deckName")
+.addEventListener("input",saveState);
+
+document
+.getElementById("theme")
+.addEventListener("change",saveState);
+
+
+function saveProject(){
+
+ saveState();
+
+ const data=localStorage.getItem("personalDeckState");
+
+ const blob=new Blob(
+  [data],
+  {type:"application/json"}
+ );
+
+ const a=document.createElement("a");
+
+ a.href=URL.createObjectURL(blob);
+
+ a.download="my-personal-deck.json";
+
+ a.click();
+
+}
+
+
+function loadProject(event){
+
+ const file=event.target.files[0];
+
+ if(!file)return;
+
+ const reader=new FileReader();
+
+ reader.onload=function(){
+
+  try{
+
+   const data=JSON.parse(reader.result);
+
+   localStorage.setItem(
+    "personalDeckState",
+    JSON.stringify(data)
+   );
+
+   location.reload();
+
+  }catch(e){
+
+   alert("Invalid project file.");
+
+  }
+
+ };
+
+ reader.readAsText(file);
+
+}
+
+
+function newDeck(){
+
+ if(!confirm(
+  "Start a new deck? Your current browser project will be replaced."
+ ))return;
+
+ localStorage.removeItem("personalDeckState");
+ localStorage.removeItem("deckQuotes");
+
+ location.reload();
+
+}
+
+
+async function getCardImage(card){
+
+ const node=document.createElement("div");
+
+ node.className="fullCard";
+
+ node.style.setProperty(
+  "--photo",
+  card.photo
+  ?`url('${card.photo}')`
+  :"none"
+ );
+
+ node.style.setProperty("--zoom",card.zoom);
+ node.style.setProperty("--rotation",card.rotation+"deg");
+
+ const quote=getQuotes()[card.suit];
+
+ node.innerHTML=`
+
+ <div class="decor"></div>
+ <div class="decor decor2"></div>
+
+ <div class="cardBorder"></div>
+
+ <div class="rankFull">
+  ${card.rank}
+  <small>${card.symbol}</small>
+ </div>
+
+ <div class="centerFull">
+  ${card.symbol}
+ </div>
+
+ <div
+  class="quoteFull"
+  style="
+   font-size:${card.quoteSize}px;
+   opacity:${card.quoteOpacity/100};
+  "
+ >
+  ${quote}
+ </div>
+
+ `;
+
+ node.style.position="fixed";
+ node.style.left="-99999px";
+ node.style.top="0";
+
+ document.body.appendChild(node);
+
+ const data=await htmlToImage.toPng(
+  node,
+  {pixelRatio:3}
+ );
+
+ node.remove();
+
+ return data;
+
+}
+
+
+async function downloadCard(card){
+
+ if(!card.photo){
+
+  alert("Upload a photo for this card first.");
+
+  return;
+
+ }
+
+ const image=await getCardImage(card);
+
+ const a=document.createElement("a");
+
+ a.href=image;
+
+ a.download=
+  card.rank+"-"+card.suitName+".png";
+
+ a.click();
+
+}
+
+
+async function exportImages(){
+
+ const ready=cards.filter(c=>c.photo);
+
+ if(!ready.length){
+
+  alert("Upload photographs first.");
+
+  return;
+
+ }
+
+ for(const card of ready){
+
+  await downloadCard(card);
+
+ }
+
+}
+
+
+async function exportPDF(){
+
+ const ready=cards.filter(c=>c.photo);
+
+ if(!ready.length){
+
+  alert("Upload photographs first.");
+
+  return;
+
+ }
+
+ const {jsPDF}=window.jspdf;
+
+ const pdf=new jsPDF({
+  orientation:"portrait",
+  unit:"mm",
+  format:"a4"
+ });
+
+ for(let i=0;i<ready.length;i++){
+
+  if(i>0)pdf.addPage();
+
+  const image=await getCardImage(ready[i]);
+
+  pdf.addImage(
+   image,
+   "PNG",
+   20,
+   10,
+   65,
+   92
+  );
+
+ }
+
+ pdf.save(
+  (document.getElementById("deckName").value ||
+  "my-personal-deck")
+  .replace(/\s+/g,"-")
+  .toLowerCase()+".pdf"
+ );
+
+}
+
+
+restoreState();
+renderQuotes();
+renderDeck();
+
+</script>
+
+</body>
+</html>
